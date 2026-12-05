@@ -1,10 +1,12 @@
 import Image from "next/image";
-import { ArrowRight, MapPin } from "lucide-react";
-import { IconBrandFacebook, IconBrandInstagram, IconBrandLinkedin } from "@tabler/icons-react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { Header } from "@/app/components/header";
+import { Footer } from "@/app/components/footer";
 import { AnimatedCounter } from "@/app/components/animated-counter";
 import { CardContainer, CardBody, CardItem } from "@/app/components/ui/3d-card";
 import BlurText from "@/app/components/blur-text";
+import { Comparison, ComparisonHandle, ComparisonItem } from "@/app/components/ui/comparison";
 
 const services = [
   {
@@ -88,10 +90,10 @@ export default function Home() {
               direction="top"
             />
             <div className="flex flex-wrap items-center gap-4 pt-4">
-              <a href="#quote" className={filledCtaClassName}>
+              <Link href="/book" className={filledCtaClassName}>
                 Get a Quote
                 <ArrowRight className="size-4" />
-              </a>
+              </Link>
               <a href="#services" className={ctaClassName}>
                 View Services
                 <ArrowRight className="size-4" />
@@ -156,14 +158,66 @@ export default function Home() {
                       <span className="h-2.5 w-2.5 rounded-full bg-[#9FE99F] shadow-[0_0_18px_rgba(159,_233,_159,_0.7)]" />
                       <span>Details available</span>
                     </div>
-                    <a href="#quote" className={ctaClassName}>
+                    <Link href="/book" className={ctaClassName}>
                       Book
                       <ArrowRight className="size-4" />
-                    </a>
+                    </Link>
                   </div>
                 </div>
               </article>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Before & After Section */}
+      <section className="border-t border-white/10 bg-black py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl text-left">
+            <p className="text-xs font-medium uppercase tracking-[0.45em] text-white/45">
+              Results
+            </p>
+            <h2 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">
+              See the difference
+            </h2>
+            <p className="mt-4 max-w-xl text-base leading-7 text-white/60">
+              Drag the slider to compare the finish before and after a full ACME detail.
+            </p>
+          </div>
+
+          <div className="mt-12 max-w-5xl">
+            <Comparison className="aspect-[16/9] w-full rounded-[28px] border border-white/10">
+              <ComparisonItem position="start">
+                <span className="absolute start-4 top-4 z-10 rounded-full border border-white/15 bg-black/55 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.2em] text-white backdrop-blur-sm">
+                  Before
+                </span>
+                <img
+                  alt="Car surface before detailing"
+                  className="size-full object-cover grayscale brightness-[0.72] contrast-110"
+                  draggable={false}
+                  height={900}
+                  src="/images/undefined.jpg"
+                  width={1600}
+                />
+              </ComparisonItem>
+              <ComparisonItem position="end">
+                <span className="absolute end-4 top-4 z-10 rounded-full border border-white/15 bg-black/55 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.2em] text-white backdrop-blur-sm">
+                  After
+                </span>
+                <img
+                  alt="Car surface after detailing"
+                  className="size-full object-cover"
+                  draggable={false}
+                  height={900}
+                  src="/images/undefined.jpg"
+                  width={1600}
+                />
+              </ComparisonItem>
+              <ComparisonHandle aria-label="Slide to compare before and after detailing" />
+            </Comparison>
+            <p className="mt-4 text-sm leading-7 text-white/50">
+              Full exterior detail — paint refinement, gloss restoration, and final finish.
+            </p>
           </div>
         </div>
       </section>
@@ -210,10 +264,10 @@ export default function Home() {
                   </CardItem>
                 </CardBody>
               </CardContainer>
-              <a href="#quote" className="mt-6 inline-flex items-center justify-center gap-2 rounded-full border border-[#6B7F6D] bg-[#6B7F6D] px-8 py-3 text-sm font-medium text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6B7F6D]/70">
+              <Link href="/book" className="mt-6 inline-flex items-center justify-center gap-2 rounded-full border border-[#6B7F6D] bg-[#6B7F6D] px-8 py-3 text-sm font-medium text-white transition hover:bg-[#5f7261] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6B7F6D]/70">
                 Get a FREE quote
                 <ArrowRight className="size-4" />
-              </a>
+              </Link>
             </div>
 
             {/* Top Right */}
@@ -409,74 +463,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t border-white/10 bg-black py-14">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-10 rounded-[28px] border border-white/10 bg-white/[0.03] p-6 sm:p-8 lg:grid-cols-[1.1fr_1fr_0.9fr]">
-            <div>
-              <p className="text-xs font-medium uppercase tracking-[0.35em] text-white/40">ACME Car Detailing</p>
-              <h3 className="mt-4 max-w-[18ch] text-2xl font-semibold leading-tight tracking-tight text-white sm:text-3xl">
-                Premium detailing studios for city and winter driving.
-              </h3>
-              <p className="mt-4 max-w-md text-sm leading-7 text-white/60">
-                Visit us in Seattle or Edmonton for precision detailing, paint care, and deep interior restoration.
-              </p>
-            </div>
-
-            <div>
-              <p className="text-xs font-medium uppercase tracking-[0.3em] text-white/45">Studios</p>
-              <div className="mt-4 space-y-5 text-sm leading-7 text-white/70">
-                <div className="rounded-2xl border border-white/10 bg-black/30 p-4">
-                  <p className="flex items-center gap-2 text-white">
-                    <MapPin className="size-4 text-[#9FE99F]" />
-                    Seattle
-                  </p>
-                  <p className="mt-1 text-white/65">1284 Aurora Ave N, Seattle, WA 98109</p>
-                </div>
-                <div className="rounded-2xl border border-white/10 bg-black/30 p-4">
-                  <p className="flex items-center gap-2 text-white">
-                    <MapPin className="size-4 text-[#9FE99F]" />
-                    Edmonton
-                  </p>
-                  <p className="mt-1 text-white/65">10451 80 Ave NW, Edmonton, AB T6E 1V1</p>
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <p className="text-xs font-medium uppercase tracking-[0.3em] text-white/45">Social</p>
-              <div className="mt-4 flex items-center gap-3">
-                {[
-                  { name: "Instagram", href: "https://instagram.com", icon: IconBrandInstagram },
-                  { name: "Facebook", href: "https://facebook.com", icon: IconBrandFacebook },
-                  { name: "LinkedIn", href: "https://linkedin.com", icon: IconBrandLinkedin },
-                ].map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <a
-                      key={item.name}
-                      href={item.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={item.name}
-                      className="inline-flex size-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-white/80 transition hover:border-[#9FE99F]/60 hover:text-[#9FE99F]"
-                    >
-                      <Icon className="size-4" />
-                    </a>
-                  );
-                })}
-              </div>
-              <p className="mt-6 text-sm leading-7 text-white/60">
-                hello@acmecardetailing.com
-                <br />
-                (555) 014-2026
-              </p>
-            </div>
-          </div>
-
-          <p className="mt-6 text-sm text-white/40">&copy; 2026 ACME Car Detailing. All rights reserved.</p>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }

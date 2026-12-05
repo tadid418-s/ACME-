@@ -97,7 +97,7 @@ export const NavItems = ({ items, className, onItemClick }: NavItemsProps & { vi
     <motion.div
       onMouseLeave={() => setHovered(null)}
       className={cn(
-        "absolute inset-0 hidden flex-1 flex-row items-center justify-center space-x-2 text-sm font-medium transition duration-200 lg:flex lg:space-x-2",
+        "pointer-events-none absolute inset-0 hidden flex-1 flex-row items-center justify-center space-x-2 text-sm font-medium transition duration-200 lg:flex lg:space-x-2",
         className,
       )}
     >
@@ -105,7 +105,7 @@ export const NavItems = ({ items, className, onItemClick }: NavItemsProps & { vi
         <a
           onMouseEnter={() => setHovered(idx)}
           onClick={onItemClick}
-          className={cn("relative px-4 py-2 text-white dark:text-neutral-300")}
+          className={cn("pointer-events-auto relative px-4 py-2 text-white dark:text-neutral-300")}
           key={`link-${idx}`}
           href={item.link}
         >
