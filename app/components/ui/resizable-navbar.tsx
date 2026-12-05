@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
+import Link from "next/link";
 import { IconMenu2, IconX } from "@tabler/icons-react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { cn } from "@/lib/utils";
@@ -184,10 +185,10 @@ export const MobileNavToggle = ({
 
 export const NavbarLogo = () => {
   return (
-    <a href="#" className="relative z-20 mr-4 flex items-center space-x-2 px-2 py-1 text-sm font-normal">
+    <Link href="/#home" className="relative z-20 mr-4 flex items-center space-x-2 px-2 py-1 text-sm font-normal">
       <img src="https://assets.aceternity.com/logo-dark.png" alt="logo" width={30} height={30} />
       <span className="font-medium text-white dark:text-white">ACME</span>
-    </a>
+    </Link>
   );
 };
 

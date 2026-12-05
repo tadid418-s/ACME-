@@ -54,7 +54,7 @@ export default function Home() {
       <Header />
 
       {/* Hero Section with Car Background */}
-      <section className="relative min-h-screen w-full overflow-hidden pt-[100px]">
+      <section id="home" className="relative min-h-screen w-full overflow-hidden pt-[100px]">
         {/* Background Image */}
         <div className="absolute inset-0 z-0">
           <Image
