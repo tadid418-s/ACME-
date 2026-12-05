@@ -43,9 +43,9 @@ const services = [
 
 export default function Home() {
   const ctaClassName =
-    "inline-flex items-center justify-center gap-2 rounded-full border border-white bg-transparent px-8 py-3 text-sm font-medium text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70";
+    "inline-flex items-center justify-center gap-2 rounded-full border border-white/80 bg-black/55 px-8 py-3 text-sm font-medium text-white backdrop-blur-sm transition hover:bg-black/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70";
   const filledCtaClassName =
-    "inline-flex items-center justify-center gap-2 rounded-full border border-white bg-white px-8 py-3 text-sm font-medium text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70";
+    "inline-flex items-center justify-center gap-2 rounded-full border border-white bg-white px-8 py-3 text-sm font-medium text-black transition hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70";
 
   return (
     <div className="min-h-screen bg-black text-white">
