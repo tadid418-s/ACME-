@@ -89,8 +89,11 @@ const FAQS = [
   },
 ];
 
-// Replace with your real Cal.com link (e.g. "acme-detailing"). The selected service slug is appended.
-const CAL_LINK_BASE = "acme-detailing";
+// Replace with your self-hosted Cal.diy instance URL (no trailing slash).
+// Example: "https://booking.yourdomain.com" or "https://cal.yourdomain.com"
+// Cal.diy is self-hosted (see https://www.cal.diy/installation), then your booking links work like: <CALDIY_BASE_URL>/<username>/<service-slug>
+const CALDIY_BASE_URL = "https://booking.example.com";
+const CALDIY_USERNAME = "acme-detailing";
 
 const STEPS = [
   { id: 1, label: "Choose service" },
@@ -102,7 +105,7 @@ export function BookPageClient() {
   const [selectedId, setSelectedId] = React.useState<string>(SERVICES[2].id);
   const [step, setStep] = React.useState<1 | 2>(1);
   const selected = SERVICES.find((s) => s.id === selectedId) ?? SERVICES[0];
-  const calUrl = `https://cal.com/${CAL_LINK_BASE}/${selected.calSlug}?embed=true&theme=dark&layout=month_view`;
+  const calUrl = `${CALDIY_BASE_URL}/${CALDIY_USERNAME}/${selected.calSlug}?embed=true&theme=dark&layout=month_view`;
 
   const goToStep2 = () => {
     setStep(2);
@@ -299,7 +302,7 @@ export function BookPageClient() {
                     </div>
                   </div>
 
-                  {/* Cal.com embed. Replace CAL_LINK_BASE above with your real Cal.com username/team. */}
+                  {/* Cal.diy embed. Set CALDIY_BASE_URL and CALDIY_USERNAME above to your self-hosted Cal.diy instance. */}
                   <div className="overflow-hidden rounded-[20px] bg-[#0a0a0a]">
                     <iframe
                       key={selected.id}
@@ -310,7 +313,7 @@ export function BookPageClient() {
                     />
                   </div>
                   <p className="mt-3 px-2 text-xs leading-6 text-white/40">
-                    Powered by Cal.com. If the calendar doesn&apos;t load,{" "}
+                    Powered by Cal.diy. If the calendar doesn&apos;t load,{" "}
                     <a
                       href={calUrl.replace("?embed=true&theme=dark&layout=month_view", "")}
                       target="_blank"
