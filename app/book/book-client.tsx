@@ -92,8 +92,12 @@ const FAQS = [
 // Replace with your self-hosted Cal.diy instance URL (no trailing slash).
 // Example: "https://booking.yourdomain.com" or "https://cal.yourdomain.com"
 // Cal.diy is self-hosted (see https://www.cal.diy/installation), then your booking links work like: <CALDIY_BASE_URL>/<username>/<service-slug>
-const CALDIY_BASE_URL = "https://booking.example.com";
-const CALDIY_USERNAME = "acme-detailing";
+// You can also set NEXT_PUBLIC_CALDIY_BASE_URL and NEXT_PUBLIC_CALDIY_USERNAME in .env.local.
+const CALDIY_BASE_URL =
+  process.env.NEXT_PUBLIC_CALDIY_BASE_URL?.replace(/\/$/, "") || "https://booking.example.com";
+const CALDIY_USERNAME = process.env.NEXT_PUBLIC_CALDIY_USERNAME || "acme-detailing";
+const IS_CAL_CONFIGURED =
+  !CALDIY_BASE_URL.includes("example.com") && CALDIY_BASE_URL.startsWith("http");
 
 const STEPS = [
   { id: 1, label: "Choose service" },
@@ -106,6 +110,7 @@ export function BookPageClient() {
   const [step, setStep] = React.useState<1 | 2>(1);
   const selected = SERVICES.find((s) => s.id === selectedId) ?? SERVICES[0];
   const calUrl = `${CALDIY_BASE_URL}/${CALDIY_USERNAME}/${selected.calSlug}?embed=true&theme=dark&layout=month_view`;
+  const calDirectUrl = `${CALDIY_BASE_URL}/${CALDIY_USERNAME}/${selected.calSlug}`;
 
   const goToStep2 = () => {
     setStep(2);
@@ -302,28 +307,67 @@ export function BookPageClient() {
                     </div>
                   </div>
 
-                  {/* Cal.diy embed. Set CALDIY_BASE_URL and CALDIY_USERNAME above to your self-hosted Cal.diy instance. */}
+                  {/* Cal.diy embed. Configure via NEXT_PUBLIC_CALDIY_BASE_URL / NEXT_PUBLIC_CALDIY_USERNAME in .env.local. */}
                   <div className="overflow-hidden rounded-[20px] bg-[#0a0a0a]">
-                    <iframe
-                      key={selected.id}
-                      title={`Book ${selected.name}`}
-                      src={calUrl}
-                      className="h-[700px] w-full border-0 sm:h-[760px]"
-                      loading="lazy"
-                    />
+                    {IS_CAL_CONFIGURED ? (
+                      <iframe
+                        key={selected.id}
+                        title={`Book ${selected.name}`}
+                        src={calUrl}
+                        className="h-[700px] w-full border-0 sm:h-[760px]"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <div className="flex h-[420px] flex-col items-center justify-center gap-5 px-6 text-center sm:h-[520px]">
+                        <div className="inline-flex size-14 items-center justify-center rounded-full border border-white/10 bg-white/[0.04]">
+                          <CalendarDays className="size-6 text-[#9FE99F]" />
+                        </div>
+                        <div className="max-w-md">
+                          <p className="text-lg font-semibold tracking-tight text-white">Online scheduling is being connected</p>
+                          <p className="mt-3 text-sm leading-7 text-white/60">
+                            Our live calendar is not linked to this site yet. In the meantime, call or message us and we&apos;ll
+                            lock in a time for <span className="text-white">{selected.name}</span>.
+                          </p>
+                        </div>
+                        <div className="flex flex-col gap-3 sm:flex-row">
+                          <a
+                            href="tel:+15550142026"
+                            className="inline-flex items-center justify-center gap-2 rounded-full border border-[#6B7F6D] bg-[#6B7F6D] px-6 py-3 text-sm font-medium text-white transition hover:bg-[#5f7261]"
+                          >
+                            <Phone className="size-4" />
+                            Call to book
+                          </a>
+                          <a
+                            href="https://wa.me/15550142026"
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-transparent px-6 py-3 text-sm font-medium text-white transition hover:border-white/40 hover:bg-white/[0.04]"
+                          >
+                            <MessageCircle className="size-4" />
+                            WhatsApp us
+                          </a>
+                        </div>
+                        <p className="text-xs text-white/35">
+                          Admin: set <span className="text-white/55">NEXT_PUBLIC_CALDIY_BASE_URL</span> and{" "}
+                          <span className="text-white/55">NEXT_PUBLIC_CALDIY_USERNAME</span> in <span className="text-white/55">.env.local</span>.
+                        </p>
+                      </div>
+                    )}
                   </div>
-                  <p className="mt-3 px-2 text-xs leading-6 text-white/40">
-                    Powered by Cal.diy. If the calendar doesn&apos;t load,{" "}
-                    <a
-                      href={calUrl.replace("?embed=true&theme=dark&layout=month_view", "")}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-white/70 underline underline-offset-4 hover:text-white"
-                    >
-                      open booking in a new tab
-                    </a>
-                    .
-                  </p>
+                  {IS_CAL_CONFIGURED && (
+                    <p className="mt-3 px-2 text-xs leading-6 text-white/40">
+                      Powered by Cal.diy. If the calendar doesn&apos;t load,{" "}
+                      <a
+                        href={calDirectUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-white/70 underline underline-offset-4 hover:text-white"
+                      >
+                        open booking in a new tab
+                      </a>
+                      .
+                    </p>
+                  )}
                 </div>
 
                 <aside className="space-y-4">
