@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "ACME Car Detailing",
+  title: "FUDI Car Detailing",
   description: "Premium car detailing services with a clean, modern booking experience.",
 };
 

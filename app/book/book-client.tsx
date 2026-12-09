@@ -95,7 +95,7 @@ const FAQS = [
 // You can also set NEXT_PUBLIC_CALDIY_BASE_URL and NEXT_PUBLIC_CALDIY_USERNAME in .env.local.
 const CALDIY_BASE_URL =
   process.env.NEXT_PUBLIC_CALDIY_BASE_URL?.replace(/\/$/, "") || "https://booking.example.com";
-const CALDIY_USERNAME = process.env.NEXT_PUBLIC_CALDIY_USERNAME || "acme-detailing";
+const CALDIY_USERNAME = process.env.NEXT_PUBLIC_CALDIY_USERNAME || "fudi-detailing";
 const IS_CAL_CONFIGURED =
   !CALDIY_BASE_URL.includes("example.com") && CALDIY_BASE_URL.startsWith("http");
 
@@ -432,7 +432,7 @@ export function BookPageClient() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid gap-8 lg:grid-cols-[1fr_1fr] lg:items-end">
               <div>
-                <p className="text-xs font-medium uppercase tracking-[0.45em] text-white/45">Why book with ACME</p>
+                <p className="text-xs font-medium uppercase tracking-[0.45em] text-white/45">Why book with FUDI</p>
                 <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">Care you can trust</h2>
                 <p className="mt-4 max-w-xl text-base leading-7 text-white/60">
                   Professional products, careful hands, and results that speak for themselves.

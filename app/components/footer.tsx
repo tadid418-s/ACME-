@@ -7,7 +7,7 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 rounded-[28px] border border-white/10 bg-white/[0.03] p-6 sm:p-8 lg:grid-cols-[1.1fr_1fr_0.9fr]">
           <div>
-            <p className="text-xs font-medium uppercase tracking-[0.35em] text-white/40">ACME Car Detailing</p>
+            <p className="text-xs font-medium uppercase tracking-[0.35em] text-white/40">FUDI Car Detailing</p>
             <h3 className="mt-4 max-w-[18ch] text-2xl font-semibold leading-tight tracking-tight text-white sm:text-3xl">
               Premium detailing studios for city and winter driving.
             </h3>
@@ -60,14 +60,14 @@ export function Footer() {
               })}
             </div>
             <p className="mt-6 text-sm leading-7 text-white/60">
-              hello@acmecardetailing.com
+              hello@fudidetailing.com
               <br />
               (555) 014-2026
             </p>
           </div>
         </div>
 
-        <p className="mt-6 text-sm text-white/40">&copy; 2026 ACME Car Detailing. All rights reserved.</p>
+        <p className="mt-6 text-sm text-white/40">&copy; 2026 FUDI Car Detailing. All rights reserved.</p>
       </div>
     </footer>
   );

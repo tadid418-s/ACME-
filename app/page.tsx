@@ -73,7 +73,7 @@ export default function Home() {
         <div className="relative z-10 flex h-full min-h-screen flex-col items-start justify-start px-4 pt-12 text-left sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-6">
             <p className="text-xs font-medium uppercase tracking-[0.45em] text-white/55">
-              ACME Car Detailing
+              FUDI Car Detailing
             </p>
             <BlurText
               text="Luxury car detailing"
@@ -181,7 +181,7 @@ export default function Home() {
               See the difference
             </h2>
             <p className="mt-4 max-w-xl text-base leading-7 text-white/60">
-              Drag the slider to compare the finish before and after a full ACME detail.
+              Drag the slider to compare the finish before and after a full FUDI detail.
             </p>
           </div>
 
@@ -327,7 +327,7 @@ export default function Home() {
               Reviews from real people
             </h2>
             <p className="mt-4 max-w-xl text-base leading-7 text-white/60">
-              Hear what our clients say about their detailing experience with ACME.
+              Hear what our clients say about their detailing experience with FUDI.
             </p>
           </div>
 
@@ -444,7 +444,7 @@ export default function Home() {
             <h3 className="text-2xl font-medium tracking-tight text-white">Schedule Your Detail</h3>
             <div className="mt-6 grid gap-4 text-sm leading-7 text-white/65 sm:grid-cols-3">
               <p>
-                <span className="text-white">Email:</span> hello@acmecardetailing.com
+                <span className="text-white">Email:</span> hello@fudidetailing.com
               </p>
               <p>
                 <span className="text-white">Phone:</span> (555) 014-2026
@@ -454,7 +454,7 @@ export default function Home() {
               </p>
             </div>
             <a
-              href="mailto:hello@acmecardetailing.com"
+              href="mailto:hello@fudidetailing.com"
               className="mt-6 inline-flex rounded-full border border-white/20 px-8 py-3 text-sm font-medium text-white transition hover:border-white/40"
             >
               Email Us
