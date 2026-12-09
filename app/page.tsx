@@ -255,7 +255,7 @@ export default function Home() {
                     className="w-full h-full"
                   >
                     <Image
-                      src="/Images/car_about.jpg"
+                      src="/images/car_about.jpg"
                       height="1000"
                       width="1000"
                       className="h-full w-full object-cover rounded-xl group-hover/card:shadow-xl"
