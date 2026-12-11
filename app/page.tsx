@@ -193,10 +193,10 @@ export default function Home() {
                 </span>
                 <img
                   alt="Car surface before detailing"
-                  className="size-full object-cover grayscale brightness-[0.72] contrast-110"
+                  className="size-full object-cover"
                   draggable={false}
                   height={900}
-                  src="/images/undefined.jpg"
+                  src="/images/Muddy.png"
                   width={1600}
                 />
               </ComparisonItem>
@@ -209,7 +209,7 @@ export default function Home() {
                   className="size-full object-cover"
                   draggable={false}
                   height={900}
-                  src="/images/undefined.jpg"
+                  src="/images/Clean.png"
                   width={1600}
                 />
               </ComparisonItem>
