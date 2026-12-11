@@ -58,3 +58,213 @@ body {
 .marquee-container:hover {
   animation-play-state: paused;
 }
+
+
+
+/* FUDI first-visit loading screen */
+.fudi-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0d0a09;
+  overflow: hidden;
+  transition: transform 800ms cubic-bezier(0.76, 0, 0.24, 1), opacity 800ms cubic-bezier(0.76, 0, 0.24, 1);
+  will-change: transform, opacity;
+}
+
+.fudi-loader--exit {
+  transform: translateY(-100%);
+  opacity: 0.98;
+  pointer-events: none;
+}
+
+.fudi-loader-glow {
+  position: absolute;
+  left: 50%;
+  bottom: -10%;
+  width: min(110vw, 1100px);
+  height: min(70vh, 700px);
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(200, 116, 42, 0.18) 0%, rgba(200, 116, 42, 0.08) 28%, rgba(200, 116, 42, 0.0) 68%);
+  filter: blur(10px);
+  pointer-events: none;
+}
+
+.fudi-loader-bubbles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.fudi-bubble {
+  position: absolute;
+  left: var(--left);
+  bottom: -90px;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 999px;
+  opacity: 0;
+  transform: translate3d(0, 0, 0);
+  scale: 1;
+  background:
+    radial-gradient(120% 120% at 28% 28%, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.10) 18%, rgba(255, 255, 255, 0.04) 38%, rgba(255, 255, 255, 0.01) 60%, rgba(255, 255, 255, 0.0) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
+    inset -6px -8px 18px rgba(255, 255, 255, 0.03);
+  animation: fudi-bubble-rise var(--duration) cubic-bezier(0.42, 0, 0.58, 1) var(--delay) forwards;
+  transition: opacity 260ms ease-out, filter 260ms ease-out, scale 260ms ease-out;
+  will-change: transform, opacity;
+  transform-origin: center;
+}
+
+.fudi-bubble::before {
+  content: "";
+  position: absolute;
+  top: 16%;
+  left: 20%;
+  width: 28%;
+  height: 22%;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  filter: blur(0.5px);
+  transform: rotate(-20deg);
+}
+
+.fudi-bubble::after {
+  content: "";
+  position: absolute;
+  right: 18%;
+  bottom: 18%;
+  width: 10%;
+  height: 10%;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.fudi-bubble--amber {
+  background:
+    radial-gradient(120% 120% at 28% 28%, rgba(255, 232, 214, 0.34) 0%, rgba(255, 210, 170, 0.10) 20%, rgba(200, 116, 42, 0.05) 40%, rgba(255, 255, 255, 0.01) 62%, rgba(255, 255, 255, 0.0) 100%);
+  border-color: rgba(255, 214, 180, 0.2);
+}
+
+@keyframes fudi-bubble-rise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.96);
+    opacity: 0;
+  }
+  8% {
+    opacity: var(--opacity);
+  }
+  25% {
+    transform: translate3d(calc(var(--drift) * 0.35), -28vh, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(calc(var(--drift) * -0.2 + var(--wobble) * 0.35), -58vh, 0) scale(1);
+    opacity: var(--opacity);
+  }
+  75% {
+    transform: translate3d(calc(var(--drift) * 0.6), -88vh, 0) scale(1);
+    opacity: calc(var(--opacity) * 0.85);
+  }
+  100% {
+    transform: translate3d(var(--drift), -125vh, 0) scale(1.02);
+    opacity: 0;
+  }
+}
+
+.fudi-bubble--pop {
+  /* Quick pop: scale up and fade out. */
+  opacity: 0 !important;
+  scale: 1.45;
+  filter: blur(0.8px);
+}
+
+.fudi-loader-center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  padding: 24px;
+  opacity: 0;
+  transform: translateY(6px) scale(0.96);
+  transition: opacity 600ms ease, transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fudi-loader-center--visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.fudi-loader-mark {
+  filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.35));
+}
+
+.fudi-loader-progress {
+  width: 120px;
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.fudi-loader-progress-bar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: left;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, rgba(255,255,255,0.2), rgba(200, 116, 42, 0.75), rgba(255,255,255,0.35));
+  transition: transform 1600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fudi-loader-progress-bar--fill {
+  transform: scaleX(0.72);
+}
+
+.fudi-loader-progress-bar--done {
+  transform: scaleX(1);
+  transition-duration: 350ms;
+}
+
+/* Hide loader immediately for returning visitors (before hydration). */
+.fudi-loader-skip .fudi-loader {
+  display: none !important;
+}
+
+@media (max-width: 640px) {
+  .fudi-loader-glow {
+    width: 140vw;
+    height: 55vh;
+    bottom: -6%;
+  }
+  .fudi-loader-progress {
+    width: 96px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fudi-loader {
+    transition: opacity 400ms ease;
+    transform: none !important;
+  }
+  .fudi-loader--exit {
+    opacity: 0;
+    transform: none !important;
+  }
+  .fudi-loader-bubbles {
+    display: none !important;
+  }
+  .fudi-loader-center {
+    transition: opacity 400ms ease;
+    transform: none !important;
+  }
+  .fudi-loader-progress-bar {
+    transition: transform 400ms ease;
+  }
+}
